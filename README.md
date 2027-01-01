@@ -144,7 +144,6 @@ See [SECURITY.md](SECURITY.md) for reporting.
 ## Roadmap
 
 - Record a real-app walkthrough and replace the pending marker above.
-- Refresh `docs/one-pager.png` so the hosted demo is listed as live (the PNG still shows hosted demo under Next).
 - Document a run against a real Data 360 tenant after credentials are supplied outside this repository.
 
 ## One-pager
