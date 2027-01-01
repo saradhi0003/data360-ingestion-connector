@@ -51,9 +51,8 @@ The page shows a recorded local run against the mock. It does not call a live or
 
 - Connector with tests
 - End-to-end demo
-- Hosted recorded demo
+- Hosted demo: [https://harbor-pine-ingest.apps.grok.bot](https://harbor-pine-ingest.apps.grok.bot)
 
 **Next**
 
 - Real-app walkthrough recording
-- Refresh the one-page graphic so the hosted demo is listed as live
