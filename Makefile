@@ -10,6 +10,9 @@ install:
 test:
 	$(PYTHON) -m pytest
 
+lint:
+	$(PYTHON) -m ruff check src mock_server tests
+
 mock:
 	DATA360_ACCESS_TOKEN=$${DATA360_ACCESS_TOKEN:-local-mock-token} \
 	MOCK_FAIL_FIRST=$${MOCK_FAIL_FIRST:-2} \
