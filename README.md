@@ -1,5 +1,7 @@
 # data360-ingestion-connector
 
+[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
+
 A reference connector that generates synthetic Harbor & Pine Media events, validates them, and loads them through the Data 360 Ingestion API.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2f5d3a.svg)](LICENSE)
