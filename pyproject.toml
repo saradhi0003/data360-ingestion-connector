@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data360-ingestion-connector"
+version = "1.0.0"
+description = "Reference connector that validates and pushes synthetic Harbor & Pine Media events to the Data 360 Ingestion API."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "saradhi0003" }]
+dependencies = [
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "jsonschema>=4.21",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+data360-connector = "data360_connector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["data360_connector*", "mock_server*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"

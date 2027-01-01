@@ -1,0 +1,12 @@
+services:
+  mock:
+    build:
+      context: .
+      dockerfile: mock_server/Dockerfile
+    ports:
+      - "8089:8089"
+    environment:
+      DATA360_ACCESS_TOKEN: local-mock-token
+      MOCK_FAIL_FIRST: "2"
+      MOCK_HOST: "0.0.0.0"
+      MOCK_PORT: "8089"

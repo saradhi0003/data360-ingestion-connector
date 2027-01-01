@@ -1,0 +1,115 @@
+{
+  "accepted": 32,
+  "bulk_accepted": 16,
+  "company": "Harbor & Pine Media",
+  "connector": "harbor_pine_ingest",
+  "dead_letter_path": "out/dead-letter.jsonl",
+  "dead_lettered": 4,
+  "finished_at": "2027-01-01T21:20:54Z",
+  "generated": 36,
+  "idempotency_probe": {
+    "object_name": "SubscriptionEvent",
+    "record_id": "2338cf3992f0d0f384bfcb17cbda2bea",
+    "replayed": true
+  },
+  "jobs": [
+    {
+      "apiVersion": "v1",
+      "contentType": "CSV",
+      "contentUrl": "api/v1/ingest/jobs/6ffd718b-d0d8-4f51-9982-77c600f0d490/batches",
+      "createdDate": "2027-01-01T21:20:53Z",
+      "id": "6ffd718b-d0d8-4f51-9982-77c600f0d490",
+      "object": "SubscriptionEvent",
+      "operation": "upsert",
+      "retries": 0,
+      "sourceName": "harbor_pine_ingest",
+      "state": "JobComplete",
+      "systemModstamp": "2027-01-01T21:20:53Z",
+      "totalProcessingTime": 0
+    },
+    {
+      "apiVersion": "v1",
+      "contentType": "CSV",
+      "contentUrl": "api/v1/ingest/jobs/559ec0e1-18cf-4c14-a8f8-a513c5b5d5c8/batches",
+      "createdDate": "2027-01-01T21:20:54Z",
+      "id": "559ec0e1-18cf-4c14-a8f8-a513c5b5d5c8",
+      "object": "AdSalesEvent",
+      "operation": "upsert",
+      "retries": 0,
+      "sourceName": "harbor_pine_ingest",
+      "state": "JobComplete",
+      "systemModstamp": "2027-01-01T21:20:54Z",
+      "totalProcessingTime": 0
+    }
+  ],
+  "mode": "both",
+  "objects": {
+    "AdSalesEvent": {
+      "bulk_accepted": 8,
+      "generated": 18,
+      "schema_rejected": 2,
+      "schema_valid": 16,
+      "streaming_accepted": 8
+    },
+    "SubscriptionEvent": {
+      "bulk_accepted": 8,
+      "generated": 18,
+      "schema_rejected": 2,
+      "schema_valid": 16,
+      "streaming_accepted": 8
+    }
+  },
+  "rejections": [
+    {
+      "object_name": "SubscriptionEvent",
+      "reasons": [
+        "(root): 'plan' is a required property"
+      ],
+      "record_id": "998392e4c04e11eb4112b1cbef22459f"
+    },
+    {
+      "object_name": "SubscriptionEvent",
+      "reasons": [
+        "amount_usd: -4.5 is less than the minimum of 0"
+      ],
+      "record_id": "804ea45689c940cb0264aa555747d498"
+    },
+    {
+      "object_name": "AdSalesEvent",
+      "reasons": [
+        "event_type: 'paused' is not one of ['booked', 'delivered', 'billed', 'credited']"
+      ],
+      "record_id": "daa9cc1b21c8036f7f6da99066cdd41b"
+    },
+    {
+      "object_name": "AdSalesEvent",
+      "reasons": [
+        "impressions: -50 is less than the minimum of 0"
+      ],
+      "record_id": "e35390abea0d2bf5e464055a106b2466"
+    }
+  ],
+  "retried_requests": 2,
+  "retries": [
+    {
+      "attempt": 1,
+      "method": "POST",
+      "path": "/api/v1/ingest/sources/harbor_pine_ingest/SubscriptionEvent",
+      "reason": "retryable_status",
+      "sleep_seconds": 0.0,
+      "status_code": 429
+    },
+    {
+      "attempt": 2,
+      "method": "POST",
+      "path": "/api/v1/ingest/sources/harbor_pine_ingest/SubscriptionEvent",
+      "reason": "retryable_status",
+      "sleep_seconds": 0.0,
+      "status_code": 429
+    }
+  ],
+  "schema_rejected": 4,
+  "seed": 360,
+  "started_at": "2027-01-01T21:20:53Z",
+  "streaming_accepted": 16
+}

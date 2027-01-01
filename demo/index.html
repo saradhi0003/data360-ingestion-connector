@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor &amp; Pine Media · Ingestion run</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1c2416;
+        --muted: #5c6754;
+        --paper: #f4efe4;
+        --card: #fffaf1;
+        --pine: #2f5d3a;
+        --pine-dark: #1e3d27;
+        --clay: #b85c38;
+        --gold: #c4a15a;
+        --line: #ddd4c2;
+        --ok: #2f5d3a;
+        --warn: #9a6230;
+        --bad: #8f3d32;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Source Sans 3", sans-serif;
+        background:
+          radial-gradient(circle at top left, #e7f0e4 0, transparent 32%),
+          var(--paper);
+        color: var(--ink);
+      }
+      header, main, footer { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+      header { padding: 36px 0 12px; }
+      .eyebrow {
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--pine);
+        font-weight: 700;
+      }
+      h1 {
+        font-family: Fraunces, serif;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.05;
+        margin: 8px 0 12px;
+      }
+      .lede { max-width: 68ch; color: var(--muted); font-size: 18px; }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin: 28px 0;
+      }
+      .metric, .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .metric span { display: block; color: var(--muted); font-size: 13px; }
+      .metric strong {
+        display: block;
+        font-family: Fraunces, serif;
+        font-size: 32px;
+        margin-top: 6px;
+      }
+      .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+      h2 { font-family: Fraunces, serif; margin: 0 0 12px; font-size: 24px; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; }
+      .pill {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .pill.ok { background: #dce8d8; color: var(--ok); }
+      .pill.bad { background: #f3d9d4; color: var(--bad); }
+      .pill.warn { background: #f3e4cc; color: var(--warn); }
+      .note { color: var(--muted); font-size: 14px; }
+      footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+      @media (max-width: 860px) {
+        .metrics, .grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 560px) {
+        .metrics, .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow">Synthetic run · Data 360 Ingestion API mock</div>
+      <h1>Harbor &amp; Pine Media ingestion sample</h1>
+      <p class="lede">
+        A recorded local run of the reference connector. Subscription and ad-sales
+        events were generated, checked against JSON Schema, and pushed through the
+        streaming and bulk mock endpoints. Invalid rows never left the client.
+        Transient 429 responses were retried with exponential backoff.
+      </p>
+    </header>
+    <main>
+      <section class="metrics" id="metrics"></section>
+      <section class="grid">
+        <article class="panel">
+          <h2>Rejected records</h2>
+          <p class="note">Schema failures are written to the dead-letter file with the validator messages.</p>
+          <table>
+            <thead>
+              <tr><th>Object</th><th>Record</th><th>Reasons</th></tr>
+            </thead>
+            <tbody id="rejections"></tbody>
+          </table>
+        </article>
+        <article class="panel">
+          <h2>Retries and jobs</h2>
+          <p class="note" id="retry-note"></p>
+          <table>
+            <thead>
+              <tr><th>Attempt</th><th>Call</th><th>Status</th></tr>
+            </thead>
+            <tbody id="retries"></tbody>
+          </table>
+          <h2 style="margin-top: 22px;">Bulk jobs</h2>
+          <table>
+            <thead>
+              <tr><th>Object</th><th>State</th><th>Job</th></tr>
+            </thead>
+            <tbody id="jobs"></tbody>
+          </table>
+        </article>
+      </section>
+      <section class="panel" style="margin-top: 16px;">
+        <h2>Object split</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Object</th>
+              <th>Generated</th>
+              <th>Schema valid</th>
+              <th>Rejected</th>
+              <th>Streaming accepted</th>
+              <th>Bulk accepted</th>
+            </tr>
+          </thead>
+          <tbody id="objects"></tbody>
+        </table>
+        <p class="note" id="idempotency"></p>
+      </section>
+    </main>
+    <footer>
+      Fictional company data only. This page reads a recorded synthetic run and does not call a live org.
+    </footer>
+    <script>
+      const metrics = [
+        ["generated", "Generated"],
+        ["accepted", "Accepted"],
+        ["schema_rejected", "Rejected"],
+        ["retried_requests", "Retried"],
+        ["dead_lettered", "Dead-lettered"],
+      ];
+
+      function shortId(value) {
+        return value ? value.slice(0, 10) : "—";
+      }
+
+      async function load() {
+        const response = await fetch("recorded-run.json");
+        const payload = await response.json();
+        const report = payload.report;
+        document.getElementById("metrics").innerHTML = metrics
+          .map(([key, label]) => `<div class="metric"><span>${label}</span><strong>${report[key]}</strong></div>`)
+          .join("");
+
+        document.getElementById("rejections").innerHTML = (report.rejections || [])
+          .map((row) => `<tr>
+            <td>${row.object_name}</td>
+            <td>${shortId(row.record_id)}</td>
+            <td>${(row.reasons || []).join("<br>")}</td>
+          </tr>`)
+          .join("") || `<tr><td colspan="3">None</td></tr>`;
+
+        document.getElementById("retry-note").textContent =
+          `${report.retried_requests} retryable responses were observed before the mock accepted the payload.`;
+        document.getElementById("retries").innerHTML = (report.retries || [])
+          .map((row) => `<tr>
+            <td>${row.attempt}</td>
+            <td>${row.method} ${row.path}</td>
+            <td><span class="pill warn">${row.status_code ?? "transport"}</span></td>
+          </tr>`)
+          .join("") || `<tr><td colspan="3">No retries</td></tr>`;
+
+        document.getElementById("jobs").innerHTML = (report.jobs || [])
+          .map((job) => `<tr>
+            <td>${job.object}</td>
+            <td><span class="pill ok">${job.state}</span></td>
+            <td>${shortId(job.id)}</td>
+          </tr>`)
+          .join("") || `<tr><td colspan="3">No bulk jobs</td></tr>`;
+
+        document.getElementById("objects").innerHTML = Object.entries(report.objects || {})
+          .map(([name, stats]) => `<tr>
+            <td>${name}</td>
+            <td>${stats.generated}</td>
+            <td>${stats.schema_valid}</td>
+            <td>${stats.schema_rejected}</td>
+            <td>${stats.streaming_accepted}</td>
+            <td>${stats.bulk_accepted}</td>
+          </tr>`)
+          .join("");
+
+        const probe = report.idempotency_probe || {};
+        document.getElementById("idempotency").textContent = probe.replayed
+          ? `Idempotency probe replayed ${probe.object_name} record ${shortId(probe.record_id)}; the mock upserted the same primary key.`
+          : "";
+      }
+
+      load().catch((error) => {
+        document.querySelector("main").innerHTML =
+          `<article class="panel"><h2>Recorded run unavailable</h2><p>${error}</p></article>`;
+      });
+    </script>
+  </body>
+</html>
