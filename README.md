@@ -91,7 +91,7 @@ The suite covers schema rejection, retry and backoff, idempotent replays, enviro
 
 Recorded synthetic run: [demo page](demo/index.html).
 
-Live preview: pending deployment.
+Live preview: a Grok Build publish of the `demo/` folder is proposed as `harbor-pine-ingest`. Confirm it on the publish card in the agent chat to put the page online. Vercel project creation was blocked for this account, so the preview is hosted on Grok Build.
 
 The page shows events generated, accepted, rejected with reasons, retried, and dead-lettered from a recorded local run against the mock.
 
