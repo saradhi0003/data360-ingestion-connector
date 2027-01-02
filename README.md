@@ -8,7 +8,11 @@ Generate synthetic Harbor & Pine Media events, validate them against JSON Schema
 
 **Live demo:** [https://harbor-pine-ingest.apps.grok.bot](https://harbor-pine-ingest.apps.grok.bot) — a recorded synthetic run against the local mock. The page reads `demo/recorded-run.json` and does not call a live org.
 
-<!-- walkthrough: pending real-app recording -->
+## Walkthrough
+
+[![Walkthrough poster](docs/demo/walkthrough-poster.png)](https://github.com/saradhi0003/data360-ingestion-connector/blob/main/docs/demo/walkthrough.mp4)
+
+Recorded from the public demo (synthetic data). It shows a recorded ingestion run with generated, accepted, rejected, retried and dead-lettered events, retries with exponential backoff, and completed bulk jobs.
 
 [![One-page overview](docs/one-pager.png)](docs/ONE-PAGER.md)
 
