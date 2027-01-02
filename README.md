@@ -147,7 +147,6 @@ See [SECURITY.md](SECURITY.md) for reporting.
 
 ## Roadmap
 
-- Record a real-app walkthrough and replace the pending marker above.
 - Document a run against a real Data 360 tenant after credentials are supplied outside this repository.
 
 ## One-pager
